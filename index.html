@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEI Systems × Syntech Recruitment Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ──────────────────────────────────────────────────────── */
+:root {
+  /* ── Dark industrial palette ── */
+  --ink:        #e8e6e0;
+  --ink-2:      #c4c0b8;
+  --ink-3:      #7a7870;
+  --ink-4:      #4a4844;
+  --canvas:     #141418;
+  --surface:    #1c1d22;
+  --surface-2:  #22232a;
+  --border:     #2c2d35;
+  --border-2:   #3a3b46;
+  --red:        #e8453c;
+  --red-2:      #f05a52;
+  --red-bg:     #2a1518;
+  --red-border: #4a2022;
+  --green:      #2ecc82;
+  --green-bg:   #0e2820;
+  --green-border:#1a4a34;
+  --amber:      #f0a030;
+  --amber-bg:   #251a08;
+  --amber-border:#3a2a0c;
+  --blue:       #4a8ef0;
+  --blue-bg:    #0e1a30;
+  --blue-border:#1e3060;
+  --r: 4px;
+  --r-lg: 8px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
+  --shadow:    0 4px 20px rgba(0,0,0,.4), 0 1px 6px rgba(0,0,0,.3);
+  --shadow-lg: 0 24px 64px rgba(0,0,0,.6), 0 6px 20px rgba(0,0,0,.4);
+}
+
+/* ─── RESET ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0f1014;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+
+/* ─── TOPBAR ──────────────────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-2);
+  box-shadow: 0 1px 0 rgba(255,255,255,.04);
+}
+.topbar-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center;
+  padding: 0 40px; height: 56px; gap: 0;
+}
+
+/* Logo */
+.logo { display: flex; align-items: center; margin-right: 36px; flex-shrink: 0; }
+.logo-mark {
+  width: 30px; height: 30px;
+  background: var(--red);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 16px; height: 16px; }
+.logo-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-primary { font-size: 13px; font-weight: 700; color: #e8e6e0; letter-spacing: .06em; text-transform: uppercase; }
+.logo-secondary { font-size: 10px; color: var(--ink-4); letter-spacing: .05em; text-transform: uppercase; }
+
+/* Nav */
+.nav { display: flex; gap: 0; flex: 1; height: 56px; }
+.nav-item {
+  display: flex; align-items: center;
+  padding: 0 16px; height: 100%;
+  font-size: 13px; font-weight: 400;
+  color: var(--ink-3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+  position: relative;
+  user-select: none;
+}
+.nav-item:hover { color: var(--ink); }
+.nav-item.active { color: var(--ink); border-bottom-color: var(--red); font-weight: 500; }
+.nav-badge {
+  margin-left: 6px;
+  background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 600;
+  border-radius: 10px; padding: 1px 5px;
+  min-width: 16px; text-align: center;
+}
+
+/* Right side */
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.topbar-email { font-size: 12px; color: var(--ink-3); }
+.topbar-role {
+  font-size: 10px; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--ink-4);
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 3px 8px; border-radius: 4px;
+}
+.topbar-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--red-bg); border: 1.5px solid var(--red-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; color: var(--red);
+  cursor: pointer; flex-shrink: 0;
+}
+
+/* ─── PAGE SHELL ──────────────────────────────────────────────────── */
+.page {
+  max-width: 1280px; margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+/* Views */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ─── TYPOGRAPHY UTILS ────────────────────────────────────────────── */
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+
+.page-heading {
+  font-size: 28px; font-weight: 600; color: var(--ink);
+  letter-spacing: -.02em; line-height: 1.15;
+  margin-bottom: 4px;
+}
+.page-sub { font-size: 13px; color: var(--ink-3); margin-bottom: 28px; }
+
+.section-eyebrow {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-4); margin-bottom: 8px;
+}
+.section-title {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  letter-spacing: -.01em;
+}
+
+/* ─── PILL ────────────────────────────────────────────────────────── */
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 500;
+  padding: 3px 9px; border-radius: 20px;
+  white-space: nowrap;
+}
+.pill-red    { background: var(--red-bg);    color: var(--red);   border: 1px solid var(--red-border); }
+.pill-green  { background: var(--green-bg);  color: var(--green); border: 1px solid var(--green-border); }
+.pill-amber  { background: var(--amber-bg);  color: var(--amber); border: 1px solid var(--amber-border); }
+.pill-blue   { background: var(--blue-bg);   color: var(--blue);  border: 1px solid var(--blue-border); }
+.pill-ghost  { background: var(--canvas);    color: var(--ink-3); border: 1px solid var(--border); }
+.pill-dark   { background: var(--ink);       color: #fff;         border: 1px solid var(--ink); }
+.pill-dot::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; display:inline-block; }
+
+/* ─── BUTTONS ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 16px; border-radius: var(--r);
+  font-size: 12px; font-weight: 500;
+  border: 1px solid transparent;
+  transition: all .15s; white-space: nowrap;
+}
+.btn-primary {
+  background: var(--ink); color: #fff; border-color: var(--ink);
+}
+.btn-primary:hover { background: #2a2a28; }
+.btn-red {
+  background: var(--red); color: #fff; border-color: var(--red);
+}
+.btn-red:hover { background: #a93226; }
+.btn-ghost {
+  background: transparent; color: var(--ink-2);
+  border-color: var(--border);
+}
+.btn-ghost:hover { background: var(--canvas); border-color: var(--border-2); }
+.btn-sm { padding: 5px 12px; font-size: 11px; }
+.btn-link { background: none; border: none; color: var(--red); font-size: 12px; font-weight: 500; padding: 0; }
+.btn-link:hover { color: var(--red-2); text-decoration: underline; }
+
+/* ─── CARD ────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 24px; }
+.card-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* ─── METRIC CARD ─────────────────────────────────────────────────── */
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px;
+  position: relative; overflow: hidden;
+}
+.metric-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+}
+.metric-card.mc-red::before    { background: var(--red); }
+.metric-card.mc-green::before  { background: var(--green); }
+.metric-card.mc-amber::before  { background: var(--amber); }
+.metric-card.mc-blue::before   { background: var(--blue); }
+.metric-card.mc-ink::before    { background: var(--ink); }
+.mc-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 8px; }
+.mc-value   { font-size: 32px; font-weight: 300; color: #f0ede8; letter-spacing: -.03em; line-height: 1; margin-bottom: 5px; }
+.mc-label   { font-size: 12px; color: var(--ink-3); }
+.mc-delta   { display: flex; align-items: center; gap: 4px; font-size: 11px; margin-top: 8px; }
+.delta-up   { color: var(--green); }
+.delta-dn   { color: var(--red); }
+.delta-neu  { color: var(--ink-4); }
+
+/* ─── GRID UTILS ──────────────────────────────────────────────────── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.g42 { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 14px; }
+.mb8  { margin-bottom: 8px; }
+.mb12 { margin-bottom: 12px; }
+.mb16 { margin-bottom: 16px; }
+.mb24 { margin-bottom: 24px; }
+.mb32 { margin-bottom: 32px; }
+.mb40 { margin-bottom: 40px; }
+
+/* ─── TABLE ───────────────────────────────────────────────────────── */
+.tbl-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl thead th {
+  text-align: left; padding: 11px 16px;
+  font-size: 11px; font-weight: 600;
+  color: var(--ink-4); text-transform: uppercase;
+  letter-spacing: .06em;
+  background: #181920;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.tbl tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px; color: var(--ink-3);
+  vertical-align: middle;
+}
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr { transition: background .1s; }
+.tbl tbody tr:hover td { background: var(--surface-2); }
+.tbl tbody td.td-primary { color: var(--ink); font-weight: 500; }
+.tbl tbody td.td-mono { font-size: 11px; font-family: 'SF Mono', 'Cascadia Code', monospace; color: var(--ink-3); }
+
+/* ─── BANNER ──────────────────────────────────────────────────────── */
+.banner {
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-left: 4px solid var(--red);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 22px 28px;
+  display: flex; align-items: center; gap: 24px;
+  margin-bottom: 28px;
+}
+.banner-body { flex: 1; }
+.banner-eyebrow {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 5px;
+}
+.banner-title { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 4px; letter-spacing: -.01em; }
+.banner-desc  { font-size: 12px; color: var(--ink-3); margin-bottom: 12px; }
+.banner-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.banner-chip {
+  font-size: 10px; font-weight: 600;
+  padding: 3px 9px; border-radius: 20px;
+  background: var(--canvas); border: 1px solid var(--border);
+  color: var(--ink-3);
+}
+.live-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 500; letter-spacing: .06em;
+  color: var(--ink-4); white-space: nowrap; flex-shrink: 0;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px var(--green-bg);
+  animation: pulse-dot 2.5s infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:.6; transform:scale(.85)} }
+
+/* ─── PIPELINE STATS ROW ──────────────────────────────────────────── */
+.pipeline-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.ps-cell { background: var(--surface); padding: 20px 22px; }
+.ps-cell.ps-warn { background: var(--red-bg); }
+.ps-cell.ps-ok   { background: var(--green-bg); }
+.ps-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 8px; }
+.ps-eyebrow.red   { color: var(--red); }
+.ps-eyebrow.green { color: var(--green); }
+.ps-num { font-size: 30px; font-weight: 300; letter-spacing: -.03em; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+.ps-num.red   { color: var(--red); }
+.ps-num.green { color: var(--green); }
+.ps-note { font-size: 11px; color: var(--ink-4); }
+.ps-note.red   { color: var(--red); }
+.ps-note.green { color: var(--green); }
+
+/* ─── CHART ───────────────────────────────────────────────────────── */
+.chart-dates { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-4); margin-top: 4px; }
+
+/* ─── ACTIVITY FEED ───────────────────────────────────────────────── */
+.feed-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.feed-item:last-child { border-bottom: none; padding-bottom: 0; }
+.feed-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 4px; flex-shrink: 0; }
+.feed-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.feed-line { width: 1px; flex: 1; background: var(--border-2); margin-top: 4px; }
+.feed-item:last-child .feed-line { display: none; }
+.feed-time { font-size: 10px; color: var(--ink-4); margin-bottom: 2px; }
+.feed-text { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.feed-text strong { color: var(--ink); font-weight: 500; }
+
+/* ─── ROLE SLA BARS ───────────────────────────────────────────────── */
+.role-bar-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px 20px;
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 18px;
+  transition: border-color .15s, box-shadow .15s;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.role-bar-row:hover { border-color: var(--border-2); box-shadow: var(--shadow); background: var(--surface-2); }
+.role-info { min-width: 220px; }
+.role-name  { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.role-count { font-size: 11px; color: var(--ink-4); }
+.bar-track  { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill   { height: 100%; border-radius: 3px; transition: width .6s ease; }
+.role-days  { font-size: 12px; color: var(--ink-3); min-width: 90px; text-align: right; white-space: nowrap; }
+.role-days.over { color: var(--red); font-weight: 600; }
+
+/* ─── KANBAN ──────────────────────────────────────────────────────── */
+.kanban-scroll { overflow-x: auto; padding-bottom: 12px; }
+.kanban { display: flex; gap: 10px; min-width: max-content; }
+.k-col {
+  width: 210px;
+  background: #181920;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - 200px);
+}
+.k-head {
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface-2); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  flex-shrink: 0;
+}
+.k-title { font-size: 11px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .07em; flex: 1; }
+.k-count { font-size: 11px; font-weight: 600; background: var(--border); color: var(--ink-3); border-radius: 10px; padding: 1px 7px; }
+.k-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; }
+.k-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .1s;
+  box-shadow: var(--shadow-sm);
+}
+.k-card:hover { border-color: var(--border-2); box-shadow: var(--shadow); transform: translateY(-1px); }
+.k-name { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.k-role { font-size: 11px; color: var(--ink-3); margin-bottom: 8px; }
+.k-meta { display: flex; align-items: center; gap: 5px; }
+.k-sal { font-size: 11px; color: var(--ink-4); margin-left: auto; }
+
+/* ─── COMPARE ─────────────────────────────────────────────────────── */
+.cmp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.cmp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.cmp-card.featured { border-color: var(--red); box-shadow: 0 0 0 2px rgba(232,69,60,.12), var(--shadow); }
+.cmp-badge { font-size: 10px; font-weight: 600; color: var(--red); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 6px; }
+.cmp-head { padding: 18px; border-bottom: 1px solid var(--border); }
+.cmp-name { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.cmp-role { font-size: 11px; color: var(--ink-3); }
+.cmp-body { padding: 4px 0; }
+.cmp-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 9px 18px; border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.cmp-row:last-child { border-bottom: none; }
+.cmp-key { color: var(--ink-4); flex-shrink: 0; }
+.cmp-val { color: var(--ink); font-weight: 500; text-align: right; max-width: 60%; }
+
+/* ─── SLA BAR LIST ────────────────────────────────────────────────── */
+.sla-bar-row { display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.sla-bar-row:last-child { border-bottom: none; }
+.sla-label { font-size: 12px; color: var(--ink); min-width: 210px; }
+.sla-track { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+.sla-fill  { height: 100%; border-radius: 3px; }
+.sla-val   { font-size: 12px; min-width: 72px; text-align: right; font-weight: 500; }
+
+/* ─── FORM ────────────────────────────────────────────────────────── */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 32px; max-width: 740px;
+}
+.field { margin-bottom: 18px; }
+.field-label {
+  display: block;
+  font-size: 11px; font-weight: 600;
+  color: var(--ink-2); letter-spacing: .04em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.field-input {
+  width: 100%; padding: 9px 13px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r); font-size: 13px;
+  color: var(--ink); background: var(--surface);
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.field-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(15,15,13,.06); }
+.field-input::placeholder { color: var(--ink-4); }
+select.field-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23a8a8a5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  padding-right: 32px; cursor: pointer;
+}
+textarea.field-input { resize: vertical; min-height: 88px; line-height: 1.5; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-divider {
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-4);
+  padding: 8px 0 14px; border-top: 1px solid var(--border);
+  margin-top: 6px;
+}
+
+/* ─── FILTER CHIPS ────────────────────────────────────────────────── */
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.chip {
+  padding: 5px 13px; border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink-3);
+  font-size: 11px; font-weight: 500;
+  cursor: pointer; transition: all .12s;
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--border-2); color: var(--ink); background: var(--canvas); }
+.chip.on { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ─── SPONSORSHIP ─────────────────────────────────────────────────── */
+.spon-stat-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--border-2);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 24px;
+}
+.spon-stat-cell { background: var(--surface); padding: 20px 24px; }
+
+/* Advisory box */
+.advisory {
+  border-radius: var(--r-lg); padding: 16px 18px; margin-top: 16px;
+  font-size: 12px; line-height: 1.65;
+}
+.advisory-amber { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #e8a020; }
+.advisory strong { font-weight: 600; }
+
+/* ─── MODAL ───────────────────────────────────────────────────────── */
+.modal-ov {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.72);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  align-items: center; justify-content: center;
+  padding: 24px;
+}
+.modal-ov.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 680px; max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+.modal-top {
+  padding: 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 16px;
+  position: sticky; top: 0; background: var(--surface); z-index: 1;
+}
+.m-av {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; flex-shrink: 0;
+}
+.m-name { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -.01em; }
+.m-sub  { font-size: 12px; color: var(--ink-3); }
+.m-pills { margin-left: auto; display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; }
+.m-close { background: none; border: 1px solid var(--border); border-radius: var(--r); color: var(--ink-3); font-size: 18px; line-height: 1; padding: 4px 8px; margin-left: 12px; flex-shrink: 0; }
+.m-close:hover { background: var(--canvas); color: var(--ink); }
+.m-body { padding: 24px; }
+.m-section { font-size: 10px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 10px; margin-top: 22px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.m-section:first-child { margin-top: 0; }
+.m-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.m-row:last-child { border-bottom: none; }
+.m-k { color: var(--ink-4); }
+.m-v { color: var(--ink); font-weight: 500; text-align: right; max-width: 65%; }
+.tl-row { display: flex; gap: 14px; margin-bottom: 14px; }
+.tl-dot-w { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 3px; }
+.tl-d { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.tl-l { width: 1px; flex: 1; background: var(--border); margin-top: 5px; }
+.tl-row:last-child .tl-l { display: none; }
+.tl-t { font-size: 10px; color: var(--ink-4); margin-bottom: 2px; }
+.tl-x { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.tl-x strong { color: var(--ink); font-weight: 500; }
+.m-foot {
+  padding: 16px 24px; border-top: 1px solid var(--border);
+  display: flex; gap: 8px; align-items: center;
+  position: sticky; bottom: 0;
+  background: var(--surface); z-index: 1;
+}
+
+/* ─── SEARCH ──────────────────────────────────────────────────────── */
+.search-field {
+  padding: 7px 13px 7px 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  font-size: 12px; color: var(--ink);
+  background: var(--surface-2);
+  outline: none; width: 240px;
+  transition: all .15s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a5' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 10px center;
+}
+.search-field:focus { border-color: var(--border-2); background-color: var(--surface); box-shadow: 0 0 0 3px rgba(15,15,13,.05); }
+.search-field::placeholder { color: var(--ink-4); }
+
+/* ─── PARTNER BAR ─────────────────────────────────────────────────── */
+.partner-bar {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--ink-4);
+  letter-spacing: .05em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.partner-bar .sep { color: var(--border-2); }
+.partner-bar .highlight { color: var(--red); font-weight: 600; }
+
+/* ─── GREETING ────────────────────────────────────────────────────── */
+.greeting {
+  font-size: 38px; font-weight: 600;
+  color: var(--ink); letter-spacing: -.03em;
+  line-height: 1.1; margin-bottom: 32px;
+}
+.greeting .serif-part {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic; font-weight: 500;
+  color: var(--red); letter-spacing: -.02em;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3a3b46; border-radius: 3px; }
+
+/* ─── SECTION SEPARATOR ───────────────────────────────────────────── */
+.section-sep {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.section-sep-line { flex: 1; height: 1px; background: var(--border); }
+.section-sep-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--ink-4);
+}
+
+/* ─── NOTIFICATION DOT ────────────────────────────────────────────── */
+.notif-btn {
+  position: relative;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--ink-3);
+  transition: all .15s;
+}
+.notif-btn:hover { background: var(--border); color: var(--ink); border-color: var(--border-2); }
+.notif-btn::after {
+  content: '3';
+  position: absolute; top: -5px; right: -5px;
+  background: var(--red); color: #fff;
+  font-size: 9px; font-weight: 700;
+  border-radius: 10px; padding: 1px 4px;
+  min-width: 15px; text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── PREMIUM ADDITIONS ────────────────────────────────────────────── */
+
+/* Smooth page transition */
+.view { animation: fadeIn .18s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Richer metric card hover */
+.metric-card { transition: box-shadow .2s, transform .2s; cursor: default; }
+.metric-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+
+/* Topbar refinement */
+.topbar { background: rgba(22,23,28,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+/* Nav hover underline animation */
+.nav-item::after { content:''; position:absolute; bottom:-1px; left:16px; right:16px; height:2px; background:var(--red); transform:scaleX(0); transition:transform .18s ease; transform-origin:left; }
+.nav-item:hover::after { transform:scaleX(1); }
+.nav-item.active::after { transform:scaleX(1); }
+.nav-item { border-bottom: none !important; }
+
+/* Card hover refinement */
+.card { transition: box-shadow .18s; }
+.card:hover { box-shadow: var(--shadow); }
+
+/* Table row click feedback */
+.tbl tbody tr { cursor: default; }
+.tbl tbody tr[onclick] { cursor: pointer; }
+.tbl tbody tr[onclick]:active td { background: var(--blue-bg) !important; }
+
+/* Role bar hover shimmer */
+.role-bar-row:active { transform: scale(.995); }
+
+/* Kanban col max height scroll */
+.k-body { overflow-y: auto; }
+.k-body::-webkit-scrollbar { width: 3px; }
+
+/* Modal animation */
+.modal-ov.open .modal { animation: slideUp .2s cubic-bezier(.16,1,.3,1); }
+@keyframes slideUp { from { opacity:0; transform:translateY(16px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+/* Form field focus ring */
+.field-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(15,15,13,.07); outline: none; }
+
+/* Button active states */
+.btn:active { transform: scale(.97); }
+
+/* Section sep */
+.section-sep { margin-top: 4px; }
+
+/* Pill subtle shadow */
+.pill { box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+
+/* Greeting serif refinement */
+.greeting .serif-part { font-size: 36px; }
+
+/* Better scrollbar for main content */
+.page::-webkit-scrollbar { width: 6px; }
+
+/* SLA track refinement */
+.sla-track, .bar-track { box-shadow: inset 0 1px 2px rgba(0,0,0,.04); }
+
+/* Donut chart animation */
+.donut-ring { stroke-dasharray: 0 339; animation: donut-draw .8s ease forwards; }
+@keyframes donut-draw { to { stroke-dasharray: var(--d) 339; } }
+
+/* Chip active animation */
+.chip { transition: all .12s cubic-bezier(.16,1,.3,1); }
+.chip.on { box-shadow: var(--shadow-sm); }
+
+</style>
+</head>
+<body>
+
+<!-- ═══ TOPBAR ════════════════════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">
+      <div class="logo-wordmark">
+        <span class="logo-primary">Syntech Recruitment Solutions</span>
+        <span class="logo-secondary">AEI Systems · Client Portal</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item active" onclick="goTo('dashboard',this)">Dashboard</div>
+      <div class="nav-item" onclick="goTo('candidates',this)">
+        Candidates<span class="nav-badge">8</span>
+      </div>
+      <div class="nav-item" onclick="goTo('submit',this)">Submit Vacancy</div>
+      <div class="nav-item" onclick="goTo('pipeline',this)">Pipeline</div>
+      <div class="nav-item" onclick="goTo('compare',this)">Compare</div>
+      <div class="nav-item" onclick="goTo('analytics',this)">Analytics</div>
+      <div class="nav-item" onclick="goTo('sponsorship',this)">
+        Sponsorship<span class="nav-badge" style="background:var(--amber)">1</span>
+      </div>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="topbar-email">hr@aei-systems.co.uk</span>
+      <span class="topbar-role">Hiring Manager</span>
+      <div class="notif-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <div class="topbar-avatar">SM</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE ══════════════════════════════════════════════════════════ -->
+<div class="page">
+
+<!-- ══════════════════════════════════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════════════════════════════════ -->
+<div id="v-dashboard" class="view active">
+
+  <div class="partner-bar">
+    <span>AEI Systems</span>
+    <span class="sep">·</span>
+    <span class="highlight">In partnership with Syntech Recruitment Solutions</span>
+  </div>
+
+  <div class="greeting">
+    Hello AEI Systems, <span class="serif-part" id="gt">good morning.</span>
+  </div>
+
+  <!-- Feedback banner -->
+  <div class="banner">
+    <div class="banner-body">
+      <div class="banner-eyebrow">Action required · Today</div>
+      <div class="banner-title">8 candidates waiting for your feedback</div>
+      <div class="banner-desc">Spread across 5 active roles. Average review takes around 2 minutes per candidate.</div>
+      <div class="banner-chips">
+        <span class="banner-chip">DT</span>
+        <span class="banner-chip">KM</span>
+        <span class="banner-chip">PB</span>
+        <span class="banner-chip">SW</span>
+        <span class="banner-chip">+ 4 more</span>
+      </div>
+    </div>
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      Live · Updated just now
+    </div>
+    <button class="btn btn-red" onclick="goTo('candidates',document.querySelectorAll('.nav-item')[1])">
+      Start reviewing →
+    </button>
+  </div>
+
+  <!-- Metrics row -->
+  <div class="g42 mb24">
+    <div class="metric-card mc-ink">
+      <div class="mc-eyebrow">In pipeline</div>
+      <div class="mc-value">18</div>
+      <div class="mc-label">across 8 open roles</div>
+      <div class="mc-delta delta-neu">8 awaiting your review</div>
+    </div>
+    <div class="metric-card mc-red">
+      <div class="mc-eyebrow">Open roles</div>
+      <div class="mc-value">8</div>
+      <div class="mc-label">active mandates</div>
+      <div class="mc-delta delta-dn">↑ 2 SLA overdue</div>
+    </div>
+    <div class="metric-card mc-green">
+      <div class="mc-eyebrow">Avg. days to shortlist</div>
+      <div class="mc-value">9.8</div>
+      <div class="mc-label">days</div>
+      <div class="mc-delta delta-up">↓ from 13.4 last quarter</div>
+    </div>
+    <div class="metric-card mc-amber">
+      <div class="mc-eyebrow">Hires YTD</div>
+      <div class="mc-value">4</div>
+      <div class="mc-label">placements</div>
+      <div class="mc-delta delta-neu">Target: 12</div>
+    </div>
+  </div>
+
+  <!-- Pipeline + Activity -->
+  <div class="g2 mb24">
+    <div class="card card-pad">
+      <div class="card-header">
+        <div>
+          <div class="section-title">Pipeline</div>
+          <div style="font-size:11px;color:var(--blue);margin-top:2px;cursor:pointer" onclick="goTo('pipeline',document.querySelectorAll('.nav-item')[3])">All candidates across your open roles →</div>
+        </div>
+        <span class="pill pill-green pill-dot">91% acceptance rate</span>
+      </div>
+      <div class="pipeline-stats">
+        <div class="ps-cell">
+          <div class="ps-eyebrow">Submitted</div>
+          <div class="ps-num">18</div>
+          <div class="ps-note">DT · KM · PB + 15</div>
+        </div>
+        <div class="ps-cell">
+          <div class="ps-eyebrow">Reviewed</div>
+          <div class="ps-num">10</div>
+          <div class="ps-note">RH · SW · JN + 7</div>
+        </div>
+        <div class="ps-cell ps-warn">
+          <div class="ps-eyebrow red">Interview</div>
+          <div class="ps-num red">4</div>
+          <div class="ps-note red">Active this week</div>
+        </div>
+        <div class="ps-cell ps-ok">
+          <div class="ps-eyebrow green">Hired</div>
+          <div class="ps-num green">4</div>
+          <div class="ps-note green">All placed & active</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="card-header">
+        <div class="section-title">Activity</div>
+        <span style="font-size:11px;color:var(--ink-4)">Last 12 weeks</span>
+      </div>
+      <div style="font-size:11px;color:var(--ink-3);margin-bottom:14px">Candidates added per week</div>
+      <svg width="100%" height="88" viewBox="0 0 480 88" preserveAspectRatio="none" style="overflow:visible">
+        <defs>
+          <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c0392b" stop-opacity=".12"/>
+            <stop offset="100%" stop-color="#c0392b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,72 C30,68 50,55 80,44 C110,33 118,22 140,22 C162,22 175,35 200,46 C225,57 238,58 260,54 C282,50 295,40 320,46 C345,52 360,58 390,54 C410,51 440,50 480,48" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M0,72 C30,68 50,55 80,44 C110,33 118,22 140,22 C162,22 175,35 200,46 C225,57 238,58 260,54 C282,50 295,40 320,46 C345,52 360,58 390,54 C410,51 440,50 480,48 L480,88 L0,88Z" fill="url(#area-grad)"/>
+        <circle cx="140" cy="22" r="4" fill="#c0392b"/>
+        <circle cx="480" cy="48" r="4" fill="#c0392b" fill-opacity=".4"/>
+      </svg>
+      <div class="chart-dates"><span>14 Apr</span><span>8 Jul</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);margin-top:16px;padding-top:16px;gap:0">
+        <div>
+          <div style="font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-4);margin-bottom:4px">Reviewed</div>
+          <div style="font-size:22px;font-weight:300;color:var(--ink)">10</div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-4);margin-bottom:4px">This week</div>
+          <div style="font-size:22px;font-weight:300;color:var(--ink)">4</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Open roles SLA -->
+  <div class="mb24">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px">
+      <div class="section-title">Your open roles</div>
+      <div style="display:flex;align-items:center;gap:14px;font-size:11px;color:var(--ink-3)">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block"></span>On track</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block"></span>Approaching</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block"></span>Overdue</span>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--ink-4);margin-bottom:16px">Days open vs 21-day target SLA to shortlist</div>
+
+    <div class="role-bar-row" onclick="goTo('pipeline',document.querySelectorAll('.nav-item')[3])">
+      <div class="role-info"><div class="role-name">CNC Programmer</div><div class="role-count">4 active candidates</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--ink)"></div></div>
+      <div class="role-days">13 / 21 days</div>
+      <span class="pill pill-green">On track</span>
+    </div>
+    <div class="role-bar-row" onclick="goTo('pipeline',document.querySelectorAll('.nav-item')[3])">
+      <div class="role-info"><div class="role-name">CNC Operator</div><div class="role-count">5 active candidates</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:86%;background:var(--amber)"></div></div>
+      <div class="role-days">18 / 21 days</div>
+      <span class="pill pill-amber">Approaching</span>
+    </div>
+    <div class="role-bar-row">
+      <div class="role-info"><div class="role-name">Quality Inspector</div><div class="role-count">3 active candidates</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red)"></div></div>
+      <div class="role-days over">26 / 21 days</div>
+      <span class="pill pill-red">Overdue</span>
+    </div>
+    <div class="role-bar-row">
+      <div class="role-info"><div class="role-name">CAD/CAM Programmer</div><div class="role-count">2 active candidates</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--ink)"></div></div>
+      <div class="role-days">10 / 21 days</div>
+      <span class="pill pill-green">On track</span>
+    </div>
+    <div class="role-bar-row">
+      <div class="role-info"><div class="role-name">Stores / Warehouse Operative</div><div class="role-count">3 active candidates</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red)"></div></div>
+      <div class="role-days over">24 / 21 days</div>
+      <span class="pill pill-red">Overdue</span>
+    </div>
+    <div class="role-bar-row">
+      <div class="role-info"><div class="role-name">Industrial Cleaner</div><div class="role-count">1 active candidate</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--ink)"></div></div>
+      <div class="role-days">3 / 21 days</div>
+      <span class="pill pill-green">On track</span>
+    </div>
+    <div class="role-bar-row">
+      <div class="role-info"><div class="role-name">Maintenance Engineer</div><div class="role-count">0 active candidates</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--ink)"></div></div>
+      <div class="role-days">1 / 21 days</div>
+      <span class="pill pill-green">On track</span>
+    </div>
+    <div class="role-bar-row">
+      <div class="role-info"><div class="role-name">Production Operative</div><div class="role-count">0 active candidates</div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--ink)"></div></div>
+      <div class="role-days">1 / 21 days</div>
+      <span class="pill pill-green">On track</span>
+    </div>
+  </div>
+
+  <!-- Recent activity -->
+  <div class="card card-pad">
+    <div class="card-header"><div class="section-title">Recent activity</div><button class="btn-link">View all</button></div>
+    <div class="feed-item">
+      <div class="feed-dot-col"><div class="feed-dot" style="background:var(--red)"></div><div class="feed-line"></div></div>
+      <div><div class="feed-time">Today · 09:22</div><div class="feed-text"><strong>Dave Thornton</strong> — shortlist submitted for CNC Programmer. Presented alongside Pavel Beneš. Both available within 4 weeks.</div></div>
+    </div>
+    <div class="feed-item">
+      <div class="feed-dot-col"><div class="feed-dot" style="background:var(--green)"></div><div class="feed-line"></div></div>
+      <div><div class="feed-time">Yesterday · 16:45</div><div class="feed-text"><strong>Abi Mensah</strong> — verbal acceptance confirmed for CNC Operator role. Start date 28 July 2026. Sponsorship CoS to be assigned.</div></div>
+    </div>
+    <div class="feed-item">
+      <div class="feed-dot-col"><div class="feed-dot" style="background:var(--amber)"></div><div class="feed-line"></div></div>
+      <div><div class="feed-time">Yesterday · 11:00</div><div class="feed-text"><strong>Stores / Warehouse</strong> — SLA amber flag raised. Job specification sign-off outstanding. <strong>AEI action required.</strong></div></div>
+    </div>
+    <div class="feed-item">
+      <div class="feed-dot-col"><div class="feed-dot" style="background:var(--red)"></div><div class="feed-line"></div></div>
+      <div><div class="feed-time">Tue 7 Jul · 10:00</div><div class="feed-text"><strong>Visa alert</strong> — James Nowak (CNC Operator) Skilled Worker visa expires in 40 days. CoS extension required urgently.</div></div>
+    </div>
+    <div class="feed-item">
+      <div class="feed-dot-col"><div class="feed-dot" style="background:var(--ink-4)"></div></div>
+      <div><div class="feed-time">Mon 6 Jul · 14:30</div><div class="feed-text"><strong>Karen Mills</strong> — 1st stage interview confirmed for CNC Operator. Thursday 10 July, 10:00am on-site at AEI Systems.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     CANDIDATES
+══════════════════════════════════════════════════════════════════ -->
+<div id="v-candidates" class="view">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+    <div>
+      <div class="page-heading">Candidates</div>
+      <div class="page-sub">All submitted, active, and placed candidates across your open roles</div>
+    </div>
+    <input class="search-field" placeholder="Search candidates…">
+  </div>
+  <div class="chip-row">
+    <div class="chip on">All (18)</div>
+    <div class="chip">Awaiting review (8)</div>
+    <div class="chip">Interviewing (4)</div>
+    <div class="chip">Offer stage (1)</div>
+    <div class="chip">Requires sponsorship (4)</div>
+    <div class="chip">Placed (4)</div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Role</th>
+          <th>Salary exp.</th>
+          <th>Right to work</th>
+          <th>Experience</th>
+          <th>Stage</th>
+          <th>Submitted</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr onclick="openModal('dave')" style="cursor:pointer">
+          <td class="td-primary">Dave Thornton</td>
+          <td>CNC Programmer</td><td>£38,000</td>
+          <td><span class="pill pill-green">British citizen</span></td>
+          <td>8 yrs · Fanuc, Heidenhain</td>
+          <td><span class="pill pill-blue">Shortlist — review</span></td>
+          <td>Today</td>
+          <td><button class="btn btn-primary btn-sm">Review</button></td>
+        </tr>
+        <tr onclick="openModal('karen')" style="cursor:pointer">
+          <td class="td-primary">Karen Mills</td>
+          <td>CNC Operator</td><td>£28,000</td>
+          <td><span class="pill pill-green">British citizen</span></td>
+          <td>5 yrs · Mazak, Haas</td>
+          <td><span class="pill pill-red">Interview · 1st stage</span></td>
+          <td>1 Jul</td>
+          <td><button class="btn btn-primary btn-sm">Feedback</button></td>
+        </tr>
+        <tr onclick="openModal('pavel')" style="cursor:pointer">
+          <td class="td-primary">Pavel Beneš</td>
+          <td>CNC Programmer</td><td>£36,000</td>
+          <td><span class="pill pill-green">EU settled status</span></td>
+          <td>11 yrs · Siemens 840D, Mazatrol</td>
+          <td><span class="pill pill-blue">Shortlist — review</span></td>
+          <td>Today</td>
+          <td><button class="btn btn-primary btn-sm">Review</button></td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="td-primary">Ray Holt</td>
+          <td>Quality Inspector</td><td>£30,000</td>
+          <td><span class="pill pill-green">British citizen</span></td>
+          <td>6 yrs · CMM, First Article</td>
+          <td><span class="pill pill-red">Interview · 2nd stage</span></td>
+          <td>25 Jun</td>
+          <td><button class="btn btn-primary btn-sm">Feedback</button></td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="td-primary">Sandra Webb</td>
+          <td>CAD/CAM Programmer</td><td>£40,000</td>
+          <td><span class="pill pill-green">British citizen</span></td>
+          <td>9 yrs · Mastercam, Fusion 360</td>
+          <td><span class="pill pill-blue">Shortlist — review</span></td>
+          <td>3 Jul</td>
+          <td><button class="btn btn-primary btn-sm">Review</button></td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="td-primary">James Nowak</td>
+          <td>CNC Operator</td><td>£26,000</td>
+          <td><span class="pill pill-amber">Visa required</span></td>
+          <td>4 yrs · Mazak</td>
+          <td><span class="pill pill-red">Interview · 1st stage</span></td>
+          <td>2 Jul</td>
+          <td><button class="btn btn-primary btn-sm">Feedback</button></td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="td-primary">Tony Briggs</td>
+          <td>Stores / Warehouse</td><td>£25,000</td>
+          <td><span class="pill pill-green">British citizen</span></td>
+          <td>7 yrs · FLT licensed</td>
+          <td><span class="pill pill-blue">Shortlist — review</span></td>
+          <td>Today</td>
+          <td><button class="btn btn-primary btn-sm">Review</button></td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="td-primary">Lena Kohl</td>
+          <td>CNC Programmer</td><td>£37,000</td>
+          <td><span class="pill pill-amber">Visa required</span></td>
+          <td>7 yrs · Heidenhain, SolidWorks</td>
+          <td><span class="pill pill-blue">Shortlist — review</span></td>
+          <td>Today</td>
+          <td><button class="btn btn-primary btn-sm">Review</button></td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="td-primary">Abi Mensah</td>
+          <td>CNC Operator</td><td>£27,000</td>
+          <td><span class="pill pill-amber">Visa required</span></td>
+          <td>3 yrs · Haas multi-axis</td>
+          <td><span class="pill pill-ghost">Offer — verbal yes</span></td>
+          <td>20 Jun</td>
+          <td><button class="btn btn-ghost btn-sm">View</button></td>
+        </tr>
+        <tr style="cursor:pointer">
+          <td class="td-primary">Declan Ford</td>
+          <td>Quality Inspector</td><td>£29,000</td>
+          <td><span class="pill pill-green">British citizen</span></td>
+          <td>4 yrs · surface plate, gauging</td>
+          <td><span class="pill pill-red">Interview · 1st stage</span></td>
+          <td>28 Jun</td>
+          <td><button class="btn btn-ghost btn-sm">View</button></td>
+        </tr>
+        <tr><td class="td-primary">Riko Tanaka</td><td>CNC Programmer</td><td>£36,000</td><td><span class="pill pill-amber">Skilled Worker — active</span></td><td>9 yrs · Fanuc, Siemens</td><td><span class="pill pill-green">Placed Mar 2026</span></td><td>—</td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+        <tr><td class="td-primary">Ewa Kowalski</td><td>CNC Operator</td><td>£27,000</td><td><span class="pill pill-green">EU settled status</span></td><td>6 yrs · Mazak</td><td><span class="pill pill-green">Placed Jan 2026</span></td><td>—</td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+        <tr><td class="td-primary">Sam Patel</td><td>Quality Inspector</td><td>£31,000</td><td><span class="pill pill-green">British citizen</span></td><td>5 yrs · CMM, Keyence</td><td><span class="pill pill-green">Placed Nov 2025</span></td><td>—</td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+        <tr><td class="td-primary">Dan Hughes</td><td>Production Operative</td><td>£24,000</td><td><span class="pill pill-green">British citizen</span></td><td>4 yrs general production</td><td><span class="pill pill-green">Placed Aug 2025</span></td><td>—</td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SUBMIT VACANCY
+══════════════════════════════════════════════════════════════════ -->
+<div id="v-submit" class="view">
+  <div class="page-heading mb8">Submit a vacancy</div>
+  <div class="page-sub">Complete the brief below. Your Syntech consultant will be in touch within one working day to confirm and commence search.</div>
+  <div class="form-card">
+    <div class="form-divider" style="border-top:none;padding-top:0;margin-top:0">Role details</div>
+    <div class="field">
+      <label class="field-label">Job title</label>
+      <select class="field-input">
+        <option>CNC Programmer</option><option>CNC Operator</option>
+        <option>CAD/CAM Programmer</option><option>Quality Inspector</option>
+        <option>Stores / Warehouse Operative</option><option>Industrial Cleaner</option>
+        <option>Production Operative</option><option>Maintenance Engineer</option>
+        <option>Setter Operator</option><option>Grinding Technician</option>
+        <option>Other — specify in notes</option>
+      </select>
+    </div>
+    <div class="field-grid">
+      <div class="field"><label class="field-label">Department / team</label><input class="field-input" placeholder="e.g. Machine Shop, Quality, Stores"></div>
+      <div class="field"><label class="field-label">Engagement type</label><select class="field-input"><option>Retained exclusive</option><option>Contingency</option><option>RPO</option><option>Temp-to-perm</option></select></div>
+    </div>
+    <div class="field-grid">
+      <div class="field"><label class="field-label">Salary / rate from</label><input class="field-input" placeholder="£ minimum"></div>
+      <div class="field"><label class="field-label">Salary / rate to</label><input class="field-input" placeholder="£ maximum"></div>
+    </div>
+    <div class="field"><label class="field-label">Shift pattern</label><select class="field-input"><option>Days only</option><option>Days & afternoons (rotating)</option><option>Continental (4 on / 4 off)</option><option>Nights</option><option>Flexible / TBC</option></select></div>
+    <div class="form-divider">Technical requirements</div>
+    <div class="field"><label class="field-label">Machine / control experience required</label><input class="field-input" placeholder="e.g. Fanuc 31i, Heidenhain TNC 640, Siemens 840D, Mazatrol SmoothX, Haas…"></div>
+    <div class="field"><label class="field-label">Materials worked</label><input class="field-input" placeholder="e.g. Aluminium, stainless steel, titanium, Inconel, mild steel, plastics…"></div>
+    <div class="field"><label class="field-label">Key responsibilities</label><textarea class="field-input" placeholder="Describe the main responsibilities of the role…"></textarea></div>
+    <div class="field"><label class="field-label">Essential qualifications / experience</label><textarea class="field-input" placeholder="e.g. Time-served apprenticeship, BTEC Mechanical Engineering, CMM experience, first article inspection, FLT licence…"></textarea></div>
+    <div class="form-divider">Right to work & start date</div>
+    <div class="field-grid">
+      <div class="field"><label class="field-label">Right to work requirement</label><select class="field-input"><option>UK / EU right to work only</option><option>Open to sponsored candidates</option><option>Unknown — please advise</option></select></div>
+      <div class="field"><label class="field-label">Target start date</label><input class="field-input" placeholder="e.g. ASAP / September 2026"></div>
+    </div>
+    <div class="field"><label class="field-label">Additional notes</label><textarea class="field-input" placeholder="Workshop environment details, team size, reporting line, probation period, overtime, any other context…"></textarea></div>
+    <button class="btn btn-red" style="margin-top:4px">Submit vacancy →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     PIPELINE
+══════════════════════════════════════════════════════════════════ -->
+<div id="v-pipeline" class="view">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <div><div class="page-heading">Pipeline</div><div class="page-sub">End-to-end candidate pipeline across all open roles</div></div>
+    <div class="chip-row" style="margin-bottom:0">
+      <div class="chip on">All roles</div>
+      <div class="chip">CNC Programmer</div>
+      <div class="chip">CNC Operator</div>
+      <div class="chip">Quality Inspector</div>
+    </div>
+  </div>
+  <div class="kanban-scroll">
+    <div class="kanban">
+
+      <div class="k-col">
+        <div class="k-head"><div class="k-title">Sourced</div><div class="k-count">3</div></div>
+        <div class="k-body">
+          <div class="k-card"><div class="k-name">Gary Beech</div><div class="k-role">CNC Programmer</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">UK</span><span class="k-sal">£36k</span></div></div>
+          <div class="k-card"><div class="k-name">Toni Marsh</div><div class="k-role">Maintenance Engineer</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">UK</span><span class="k-sal">£34k</span></div></div>
+          <div class="k-card"><div class="k-name">Bogdan Iliev</div><div class="k-role">CNC Operator</div><div class="k-meta"><span class="pill pill-amber" style="font-size:10px">Visa</span><span class="k-sal">£26k</span></div></div>
+        </div>
+      </div>
+
+      <div class="k-col">
+        <div class="k-head"><div class="k-title">Approached</div><div class="k-count">2</div></div>
+        <div class="k-body">
+          <div class="k-card"><div class="k-name">Lee Foster</div><div class="k-role">CAD/CAM Programmer</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">UK</span><span class="k-sal">£39k</span></div></div>
+          <div class="k-card"><div class="k-name">Pete Simmons</div><div class="k-role">Stores / Warehouse</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">UK</span><span class="k-sal">£24k</span></div></div>
+        </div>
+      </div>
+
+      <div class="k-col">
+        <div class="k-head"><div class="k-title">Longlist</div><div class="k-count">4</div></div>
+        <div class="k-body">
+          <div class="k-card" onclick="openModal('dave')"><div class="k-name">Dave Thornton</div><div class="k-role">CNC Programmer</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">UK</span><span class="k-sal">£38k</span></div></div>
+          <div class="k-card" onclick="openModal('karen')"><div class="k-name">Karen Mills</div><div class="k-role">CNC Operator</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">UK</span><span class="k-sal">£28k</span></div></div>
+          <div class="k-card" onclick="openModal('pavel')"><div class="k-name">Pavel Beneš</div><div class="k-role">CNC Programmer</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">EU</span><span class="k-sal">£36k</span></div></div>
+          <div class="k-card"><div class="k-name">Tony Briggs</div><div class="k-role">Stores / Warehouse</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">UK</span><span class="k-sal">£25k</span></div></div>
+        </div>
+      </div>
+
+      <div class="k-col">
+        <div class="k-head"><div class="k-title">Shortlist</div><div class="k-count">4</div></div>
+        <div class="k-body">
+          <div class="k-card" onclick="openModal('dave')"><div class="k-name">Dave Thornton</div><div class="k-role">CNC Programmer</div><div class="k-meta"><span class="pill pill-blue" style="font-size:10px">Awaiting review</span><span class="k-sal">£38k</span></div></div>
+          <div class="k-card" onclick="openModal('pavel')"><div class="k-name">Pavel Beneš</div><div class="k-role">CNC Programmer</div><div class="k-meta"><span class="pill pill-blue" style="font-size:10px">Awaiting review</span><span class="k-sal">£36k</span></div></div>
+          <div class="k-card"><div class="k-name">Sandra Webb</div><div class="k-role">CAD/CAM Programmer</div><div class="k-meta"><span class="pill pill-blue" style="font-size:10px">Awaiting review</span><span class="k-sal">£40k</span></div></div>
+          <div class="k-card"><div class="k-name">Lena Kohl</div><div class="k-role">CNC Programmer</div><div class="k-meta"><span class="pill pill-amber" style="font-size:10px">Visa req.</span><span class="k-sal">£37k</span></div></div>
+        </div>
+      </div>
+
+      <div class="k-col">
+        <div class="k-head"><div class="k-title">Interview</div><div class="k-count">4</div></div>
+        <div class="k-body">
+          <div class="k-card" onclick="openModal('karen')"><div class="k-name">Karen Mills</div><div class="k-role">CNC Operator · 1st stage</div><div class="k-meta"><span class="pill pill-red" style="font-size:10px">Thu 10 Jul</span></div></div>
+          <div class="k-card"><div class="k-name">Ray Holt</div><div class="k-role">Quality Inspector · 2nd</div><div class="k-meta"><span class="pill pill-red" style="font-size:10px">Fri 11 Jul</span></div></div>
+          <div class="k-card"><div class="k-name">James Nowak</div><div class="k-role">CNC Operator · 1st stage</div><div class="k-meta"><span class="pill pill-amber" style="font-size:10px">Mon 14 Jul</span></div></div>
+          <div class="k-card"><div class="k-name">Declan Ford</div><div class="k-role">Quality Inspector · 1st</div><div class="k-meta"><span class="pill pill-amber" style="font-size:10px">Tue 15 Jul</span></div></div>
+        </div>
+      </div>
+
+      <div class="k-col">
+        <div class="k-head"><div class="k-title">Offer</div><div class="k-count">1</div></div>
+        <div class="k-body">
+          <div class="k-card"><div class="k-name">Abi Mensah</div><div class="k-role">CNC Operator</div><div class="k-meta"><span class="pill pill-ghost" style="font-size:10px">Verbal yes</span><span class="k-sal">£27k</span></div></div>
+        </div>
+      </div>
+
+      <div class="k-col">
+        <div class="k-head"><div class="k-title">Hired</div><div class="k-count">4</div></div>
+        <div class="k-body">
+          <div class="k-card"><div class="k-name">Riko Tanaka</div><div class="k-role">CNC Programmer · Mar 2026</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">✓ Active</span></div></div>
+          <div class="k-card"><div class="k-name">Ewa Kowalski</div><div class="k-role">CNC Operator · Jan 2026</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">✓ Active</span></div></div>
+          <div class="k-card"><div class="k-name">Sam Patel</div><div class="k-role">Quality Inspector · Nov 2025</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">✓ Active</span></div></div>
+          <div class="k-card"><div class="k-name">Dan Hughes</div><div class="k-role">Production Op · Aug 2025</div><div class="k-meta"><span class="pill pill-green" style="font-size:10px">✓ Active</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     COMPARE
+══════════════════════════════════════════════════════════════════ -->
+<div id="v-compare" class="view">
+  <div class="page-heading mb8">Compare candidates</div>
+  <div class="page-sub">CNC Programmer — shortlisted candidates side by side</div>
+  <div class="cmp-grid">
+    <div class="cmp-card featured">
+      <div class="cmp-head">
+        <div class="cmp-badge">⭑ Recommended</div>
+        <div class="cmp-name">Dave Thornton</div>
+        <div class="cmp-role">CNC Programmer · British citizen</div>
+      </div>
+      <div class="cmp-body">
+        <div class="cmp-row"><span class="cmp-key">Salary exp.</span><span class="cmp-val">£38,000</span></div>
+        <div class="cmp-row"><span class="cmp-key">Right to work</span><span class="cmp-val"><span class="pill pill-green" style="font-size:10px">British citizen</span></span></div>
+        <div class="cmp-row"><span class="cmp-key">Experience</span><span class="cmp-val">8 years</span></div>
+        <div class="cmp-row"><span class="cmp-key">Controls</span><span class="cmp-val">Fanuc 0i/31i, Heidenhain TNC</span></div>
+        <div class="cmp-row"><span class="cmp-key">Programming</span><span class="cmp-val">3 &amp; 4-axis mill/turn</span></div>
+        <div class="cmp-row"><span class="cmp-key">CAM software</span><span class="cmp-val">Mastercam, EdgeCAM</span></div>
+        <div class="cmp-row"><span class="cmp-key">Materials</span><span class="cmp-val">Alu, steel, Inconel</span></div>
+        <div class="cmp-row"><span class="cmp-key">Qualifications</span><span class="cmp-val">City &amp; Guilds L3, Apprenticeship</span></div>
+        <div class="cmp-row"><span class="cmp-key">Notice period</span><span class="cmp-val">4 weeks</span></div>
+        <div class="cmp-row"><span class="cmp-key">Sponsorship cost</span><span class="cmp-val"><span class="pill pill-green" style="font-size:10px">None required</span></span></div>
+      </div>
+    </div>
+    
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     ANALYTICS
+══════════════════════════════════════════════════════════════════ -->
+<div id="v-analytics" class="view">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;gap:20px">
+    <div>
+      <div class="page-heading mb8">Analytics</div>
+      <div class="page-sub" style="margin-bottom:0">Performance data across all active mandates — updated weekly. July 2026.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button class="btn btn-ghost btn-sm">Export PDF</button>
+      <button class="btn btn-ghost btn-sm">This quarter ▾</button>
+    </div>
+  </div>
+
+  <!-- KPI row -->
+  <div class="g4 mb24">
+    <div class="metric-card mc-green">
+      <div class="mc-eyebrow">Avg. days to shortlist</div>
+      <div class="mc-value">9.8</div>
+      <div class="mc-label">days from brief to candidates presented</div>
+      <div class="mc-delta delta-up">↓ 3.6 days vs last quarter</div>
+    </div>
+    <div class="metric-card mc-ink">
+      <div class="mc-eyebrow">CV : interview ratio</div>
+      <div class="mc-value">3.2:1</div>
+      <div class="mc-label">CVs submitted per interview held</div>
+      <div class="mc-delta delta-up">Target 3:1 — exceeded ✓</div>
+    </div>
+    <div class="metric-card mc-green">
+      <div class="mc-eyebrow">Offer acceptance</div>
+      <div class="mc-value">91%</div>
+      <div class="mc-label">of offers made were accepted</div>
+      <div class="mc-delta delta-up">Target 90% — exceeded ✓</div>
+    </div>
+    <div class="metric-card mc-blue">
+      <div class="mc-eyebrow">Avg. days to hire</div>
+      <div class="mc-value">24</div>
+      <div class="mc-label">brief to signed offer</div>
+      <div class="mc-delta delta-neu">Industry avg: 31 days</div>
+    </div>
+  </div>
+
+  <!-- Row 1: Funnel + Donut -->
+  <div class="g2 mb16">
+
+    <!-- Pipeline funnel chart -->
+    <div class="card card-pad">
+      <div class="card-header" style="margin-bottom:20px">
+        <div>
+          <div class="section-title">Pipeline funnel</div>
+          <div style="font-size:11px;color:var(--ink-4);margin-top:2px">All roles YTD — candidates by stage</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <!-- Sourced -->
+        <div style="display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:12px">
+          <div style="font-size:11px;color:var(--ink-3);text-align:right">Sourced</div>
+          <div style="height:32px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center">
+            <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--ink) 0%,var(--ink-2) 100%);border-radius:4px;display:flex;align-items:center;padding-left:10px">
+              <span style="font-size:11px;font-weight:600;color:#fff">47</span>
+            </div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink)">100%</div>
+        </div>
+        <!-- Approached -->
+        <div style="display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:12px">
+          <div style="font-size:11px;color:var(--ink-3);text-align:right">Approached</div>
+          <div style="height:32px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--border)">
+            <div style="width:78%;height:100%;background:linear-gradient(90deg,#2a3a5a 0%,var(--ink-2) 100%);border-radius:4px;display:flex;align-items:center;padding-left:10px">
+              <span style="font-size:11px;font-weight:600;color:#fff">37</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-3)">78%</div>
+        </div>
+        <!-- Longlist -->
+        <div style="display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:12px">
+          <div style="font-size:11px;color:var(--ink-3);text-align:right">Longlist</div>
+          <div style="height:32px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--border)">
+            <div style="width:60%;height:100%;background:linear-gradient(90deg,var(--blue) 0%,#2a5fa0 100%);border-radius:4px;display:flex;align-items:center;padding-left:10px">
+              <span style="font-size:11px;font-weight:600;color:#fff">28</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-3)">60%</div>
+        </div>
+        <!-- Shortlist -->
+        <div style="display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:12px">
+          <div style="font-size:11px;color:var(--ink-3);text-align:right">Shortlist</div>
+          <div style="height:32px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--border)">
+            <div style="width:38%;height:100%;background:linear-gradient(90deg,#4a7fb5 0%,#6a9fd8 100%);border-radius:4px;display:flex;align-items:center;padding-left:10px">
+              <span style="font-size:11px;font-weight:600;color:#fff">18</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-3)">38%</div>
+        </div>
+        <!-- Interview -->
+        <div style="display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:12px">
+          <div style="font-size:11px;color:var(--ink-3);text-align:right">Interview</div>
+          <div style="height:32px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--border)">
+            <div style="width:17%;height:100%;background:linear-gradient(90deg,var(--amber) 0%,#e0a040 100%);border-radius:4px;display:flex;align-items:center;padding-left:10px">
+              <span style="font-size:11px;font-weight:600;color:#fff">8</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-3)">17%</div>
+        </div>
+        <!-- Hired -->
+        <div style="display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:12px">
+          <div style="font-size:11px;color:var(--ink-3);text-align:right">Hired</div>
+          <div style="height:32px;background:var(--surface-2);border-radius:4px;overflow:hidden;border:1px solid var(--border)">
+            <div style="width:8%;height:100%;background:linear-gradient(90deg,var(--green) 0%,#2a8a56 100%);border-radius:4px;display:flex;align-items:center;padding-left:8px">
+              <span style="font-size:11px;font-weight:600;color:#fff">4</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--green);font-weight:600">8%</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--ink-4)">
+        <span>Sourced → Hired conversion: <strong style="color:var(--green)">8.5%</strong></span>
+        <span>Drop-off rate shortlist→offer: <strong style="color:var(--amber)">78%</strong></span>
+      </div>
+    </div>
+
+    <!-- Source channel donut -->
+    <div class="card card-pad">
+      <div class="card-header" style="margin-bottom:16px">
+        <div>
+          <div class="section-title">Candidate source</div>
+          <div style="font-size:11px;color:var(--ink-4);margin-top:2px">Where placements came from — YTD 2026</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:32px">
+        <!-- SVG donut -->
+        <div style="flex-shrink:0;position:relative;width:148px;height:148px">
+          <svg width="148" height="148" viewBox="0 0 148 148">
+            <!-- Background track -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#22232a" stroke-width="22"/>
+            <!-- Direct headhunt 44% = 158.4deg -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#c0392b" stroke-width="22"
+              stroke-dasharray="149.4 339.3" stroke-dashoffset="0"
+              transform="rotate(-90 74 74)" stroke-linecap="butt"/>
+            <!-- Referrals 28% = 100.8deg -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#1a3f7a" stroke-width="22"
+              stroke-dasharray="94.9 393.8"
+              stroke-dashoffset="-149.4"
+              transform="rotate(-90 74 74)" stroke-linecap="butt"/>
+            <!-- Job boards 18% = 64.8deg -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="var(--amber)" stroke-width="22"
+              stroke-dasharray="61.1 427.6"
+              stroke-dashoffset="-244.3"
+              transform="rotate(-90 74 74)" stroke-linecap="butt"/>
+            <!-- Database 10% = 36deg -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="var(--green)" stroke-width="22"
+              stroke-dasharray="33.9 454.8"
+              stroke-dashoffset="-305.4"
+              transform="rotate(-90 74 74)" stroke-linecap="butt"/>
+            <!-- Centre text -->
+            <text x="74" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" font-weight="300" fill="#e8e6e0">47</text>
+            <text x="74" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#4a4844" letter-spacing="1">TOTAL</text>
+          </svg>
+        </div>
+        <!-- Legend -->
+        <div style="display:flex;flex-direction:column;gap:12px;flex:1">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:10px;border-radius:2px;background:var(--red);flex-shrink:0"></div>
+              <span style="font-size:12px;color:var(--ink-2)">Direct headhunt</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--ink)">44%</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:10px;border-radius:2px;background:var(--blue);flex-shrink:0"></div>
+              <span style="font-size:12px;color:var(--ink-2)">Industry referrals</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--ink)">28%</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:10px;border-radius:2px;background:var(--amber);flex-shrink:0"></div>
+              <span style="font-size:12px;color:var(--ink-2)">Engineering job boards</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--ink)">18%</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:10px;height:10px;border-radius:2px;background:var(--green);flex-shrink:0"></div>
+              <span style="font-size:12px;color:var(--ink-2)">Database / inbound</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--ink)">10%</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--ink-4);margin-bottom:8px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Passive vs active split</div>
+        <div style="height:10px;border-radius:5px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:flex">
+          <div style="width:72%;background:var(--red);border-radius:5px 0 0 5px"></div>
+          <div style="width:28%;background:var(--amber)"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px">
+          <span style="color:var(--red);font-weight:500">72% passive candidates</span>
+          <span style="color:var(--amber);font-weight:500">28% active</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Weekly activity line chart + Right to work donut -->
+  <div class="g2 mb16">
+
+    <!-- Weekly candidates chart -->
+    <div class="card card-pad">
+      <div class="card-header" style="margin-bottom:8px">
+        <div>
+          <div class="section-title">Candidate volume — last 12 weeks</div>
+          <div style="font-size:11px;color:var(--ink-4);margin-top:2px">New candidates entered per week</div>
+        </div>
+        <div style="display:flex;gap:12px;font-size:11px;align-items:center">
+          <span style="display:flex;align-items:center;gap:5px"><span style="width:20px;height:2px;background:var(--red);display:inline-block;border-radius:2px"></span>Submitted</span>
+          <span style="display:flex;align-items:center;gap:5px"><span style="width:20px;height:2px;background:var(--green);display:inline-block;border-radius:2px;border-top:2px dashed var(--green)"></span>Reviewed</span>
+        </div>
+      </div>
+      <svg width="100%" height="140" viewBox="0 0 520 140" preserveAspectRatio="none" style="overflow:visible;margin-top:8px">
+        <defs>
+          <linearGradient id="sub-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c0392b" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#c0392b" stop-opacity=".01"/>
+          </linearGradient>
+          <linearGradient id="rev-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e6e46" stop-opacity=".1"/>
+            <stop offset="100%" stop-color="#1e6e46" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="0" y1="112" x2="520" y2="112" stroke="#2c2d35" stroke-width="1"/>
+        <line x1="0" y1="84"  x2="520" y2="84"  stroke="#2c2d35" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="0" y1="56"  x2="520" y2="56"  stroke="#2c2d35" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="0" y1="28"  x2="520" y2="28"  stroke="#2c2d35" stroke-width="1" stroke-dasharray="4,4"/>
+        <!-- Y labels -->
+        <text x="-4" y="115" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">0</text>
+        <text x="-4" y="87"  text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">2</text>
+        <text x="-4" y="59"  text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">4</text>
+        <text x="-4" y="31"  text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">6</text>
+        <!-- Submitted area -->
+        <path d="M0,98 L43,84 L87,70 L130,42 L173,56 L217,70 L260,56 L303,70 L347,77 L390,63 L433,70 L477,63 L520,56" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M0,98 L43,84 L87,70 L130,42 L173,56 L217,70 L260,56 L303,70 L347,77 L390,63 L433,70 L477,63 L520,56 L520,112 L0,112Z" fill="url(#sub-grad)"/>
+        <!-- Reviewed line -->
+        <path d="M0,112 L43,105 L87,91 L130,77 L173,91 L217,98 L260,84 L303,91 L347,98 L390,84 L433,91 L477,84 L520,77" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="5,3" stroke-linecap="round"/>
+        <!-- Data points submitted -->
+        <circle cx="130" cy="42" r="3.5" fill="#c0392b"/>
+        <circle cx="260" cy="56" r="3"   fill="#c0392b" fill-opacity=".6"/>
+        <circle cx="520" cy="56" r="3"   fill="#c0392b" fill-opacity=".6"/>
+        <!-- Week labels -->
+        <text x="0"   y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">W1</text>
+        <text x="87"  y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">W3</text>
+        <text x="173" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">W5</text>
+        <text x="260" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">W7</text>
+        <text x="347" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">W9</text>
+        <text x="433" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">W11</text>
+        <text x="520" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="var(--ink-4)">W12</text>
+      </svg>
+    </div>
+
+    <!-- Right to work donut -->
+    <div class="card card-pad">
+      <div class="card-header" style="margin-bottom:16px">
+        <div>
+          <div class="section-title">Right to work split</div>
+          <div style="font-size:11px;color:var(--ink-4);margin-top:2px">All candidates in current pipeline</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:28px">
+        <div style="flex-shrink:0;position:relative;width:148px;height:148px">
+          <svg width="148" height="148" viewBox="0 0 148 148">
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#22232a" stroke-width="22"/>
+            <!-- UK citizen 44% -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="var(--green)" stroke-width="22"
+              stroke-dasharray="149.4 339.3" stroke-dashoffset="0" transform="rotate(-90 74 74)"/>
+            <!-- EU settled 28% -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="var(--blue)" stroke-width="22"
+              stroke-dasharray="94.9 393.8" stroke-dashoffset="-149.4" transform="rotate(-90 74 74)"/>
+            <!-- Visa required 28% -->
+            <circle cx="74" cy="74" r="54" fill="none" stroke="var(--amber)" stroke-width="22"
+              stroke-dasharray="94.9 393.8" stroke-dashoffset="-244.3" transform="rotate(-90 74 74)"/>
+            <text x="74" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" font-weight="300" fill="#e8e6e0">18</text>
+            <text x="74" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#4a4844" letter-spacing="1">TOTAL</text>
+          </svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;flex:1">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:2px;background:var(--green)"></span>British citizen</span>
+              <span style="font-size:13px;font-weight:600;color:var(--ink)">8</span>
+            </div>
+            <div style="height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden"><div style="width:44%;height:100%;background:var(--green);border-radius:2px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:2px;background:var(--blue)"></span>EU settled status</span>
+              <span style="font-size:13px;font-weight:600;color:var(--ink)">5</span>
+            </div>
+            <div style="height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden"><div style="width:28%;height:100%;background:var(--blue);border-radius:2px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)"><span style="width:10px;height:10px;border-radius:2px;background:var(--amber)"></span>Visa required</span>
+              <span style="font-size:13px;font-weight:600;color:var(--ink)">5</span>
+            </div>
+            <div style="height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden"><div style="width:28%;height:100%;background:var(--amber);border-radius:2px"></div></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px;padding:12px 14px;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:6px;font-size:11px;color:var(--amber);line-height:1.5">
+        <strong>5 candidates require Skilled Worker sponsorship.</strong> Combined est. employer cost: £9,750–£27,750 depending on company size. See Sponsorship tab for detail.
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: SLA + Role breakdown bar chart -->
+  <div class="g2 mb0">
+
+    <!-- SLA performance -->
+    <div class="card card-pad">
+      <div class="card-header" style="margin-bottom:20px">
+        <div>
+          <div class="section-title">SLA performance</div>
+          <div style="font-size:11px;color:var(--ink-4);margin-top:2px">July 2026 vs contractual targets</div>
+        </div>
+      </div>
+      <div class="sla-bar-row">
+        <div class="sla-label">Shortlists on time</div>
+        <div class="sla-track"><div class="sla-fill" style="width:72%;background:var(--ink)"></div></div>
+        <div class="sla-val" style="color:var(--green)">72%</div>
+      </div>
+      <div class="sla-bar-row">
+        <div class="sla-label">CV:interview ratio</div>
+        <div class="sla-track"><div class="sla-fill" style="width:88%;background:var(--ink)"></div></div>
+        <div class="sla-val" style="color:var(--green)">3.2:1</div>
+      </div>
+      <div class="sla-bar-row">
+        <div class="sla-label">Offer acceptance</div>
+        <div class="sla-track"><div class="sla-fill" style="width:91%;background:var(--ink)"></div></div>
+        <div class="sla-val" style="color:var(--green)">91%</div>
+      </div>
+      <div class="sla-bar-row">
+        <div class="sla-label">Feedback within 48h</div>
+        <div class="sla-track"><div class="sla-fill" style="width:58%;background:var(--amber)"></div></div>
+        <div class="sla-val" style="color:var(--amber)">58%</div>
+      </div>
+      <div class="sla-bar-row">
+        <div class="sla-label">Interview-to-offer</div>
+        <div class="sla-track"><div class="sla-fill" style="width:79%;background:var(--ink)"></div></div>
+        <div class="sla-val" style="color:var(--green)">2.2:1</div>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--ink-4);margin-bottom:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Overall SLA score</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="font-size:36px;font-weight:300;color:var(--ink);letter-spacing:-.03em;line-height:1">78<span style="font-size:18px;color:var(--ink-3)">%</span></div>
+          <div>
+            <span class="pill pill-green">4 of 5 targets met</span>
+            <div style="font-size:11px;color:var(--ink-4);margin-top:4px">Feedback turnaround below target — AEI action required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Candidates by role stacked bar -->
+    <div class="card card-pad">
+      <div class="card-header" style="margin-bottom:20px">
+        <div>
+          <div class="section-title">Candidates by role</div>
+          <div style="font-size:11px;color:var(--ink-4);margin-top:2px">Pipeline depth across all open mandates</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <!-- Bars -->
+        <div style="display:grid;grid-template-columns:180px 1fr 28px;align-items:center;gap:10px">
+          <div style="font-size:11px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">CNC Operator</div>
+          <div style="height:24px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:flex">
+            <div style="width:31%;background:var(--red);"></div>
+            <div style="width:25%;background:#e06050;"></div>
+            <div style="width:19%;background:var(--amber);"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink)">5</div>
+        </div>
+        <div style="display:grid;grid-template-columns:180px 1fr 28px;align-items:center;gap:10px">
+          <div style="font-size:11px;color:var(--ink-2)">CNC Programmer</div>
+          <div style="height:24px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:flex">
+            <div style="width:25%;background:var(--red)"></div>
+            <div style="width:25%;background:#e06050"></div>
+            <div style="width:25%;background:var(--blue)"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink)">4</div>
+        </div>
+        <div style="display:grid;grid-template-columns:180px 1fr 28px;align-items:center;gap:10px">
+          <div style="font-size:11px;color:var(--ink-2)">Stores / Warehouse</div>
+          <div style="height:24px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:flex">
+            <div style="width:18%;background:var(--red)"></div>
+            <div style="width:25%;background:#e06050"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink)">3</div>
+        </div>
+        <div style="display:grid;grid-template-columns:180px 1fr 28px;align-items:center;gap:10px">
+          <div style="font-size:11px;color:var(--ink-2)">Quality Inspector</div>
+          <div style="height:24px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:flex">
+            <div style="width:18%;background:var(--amber)"></div>
+            <div style="width:25%;background:var(--blue)"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink)">3</div>
+        </div>
+        <div style="display:grid;grid-template-columns:180px 1fr 28px;align-items:center;gap:10px">
+          <div style="font-size:11px;color:var(--ink-2)">CAD/CAM Programmer</div>
+          <div style="height:24px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:flex">
+            <div style="width:12%;background:var(--red)"></div>
+            <div style="width:12%;background:#e06050"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink)">2</div>
+        </div>
+        <div style="display:grid;grid-template-columns:180px 1fr 28px;align-items:center;gap:10px">
+          <div style="font-size:11px;color:var(--ink-2)">Industrial Cleaner</div>
+          <div style="height:24px;border-radius:4px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:flex">
+            <div style="width:6%;background:var(--ink-4)"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink)">1</div>
+        </div>
+      </div>
+      <!-- Legend -->
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--red)"></span>Shortlisted</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:#e06050"></span>Longlist</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--amber)"></span>Interview</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)"><span style="width:10px;height:10px;border-radius:2px;background:var(--blue)"></span>Approached</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SPONSORSHIP
+══════════════════════════════════════════════════════════════════ -->
+<div id="v-sponsorship" class="view">
+  <div class="page-heading mb8">Sponsorship tracker</div>
+  <div class="page-sub">Visa compliance for sponsored workers and pipeline candidates requiring Certificates of Sponsorship</div>
+  <div class="spon-stat-grid mb24">
+    <div class="spon-stat-cell"><div class="mc-eyebrow">Active sponsored workers</div><div class="mc-value" style="font-size:28px;font-weight:300;letter-spacing:-.03em;color:var(--ink)">2</div><div class="mc-label">Skilled Worker route</div></div>
+    <div class="spon-stat-cell" style="background:var(--red-bg)"><div class="mc-eyebrow" style="color:var(--red)">Expiring within 90 days</div><div class="mc-value" style="font-size:28px;font-weight:300;letter-spacing:-.03em;color:var(--red)">1</div><div class="mc-label" style="color:var(--red)">Urgent — action required</div></div>
+    <div class="spon-stat-cell"><div class="mc-eyebrow">Pipeline — visa required</div><div class="mc-value" style="font-size:28px;font-weight:300;letter-spacing:-.03em;color:var(--ink)">4</div><div class="mc-label">candidates currently active</div></div>
+  </div>
+  <div class="section-sep mb16"><div class="section-sep-label">Active sponsored workers — visa tracker</div><div class="section-sep-line"></div></div>
+  <div class="tbl-wrap mb24">
+    <table class="tbl">
+      <thead><tr><th>Name</th><th>Role</th><th>CoS reference</th><th>Visa start</th><th>Visa expiry</th><th>Days remaining</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="td-primary">Riko Tanaka</td><td>CNC Programmer</td><td class="td-mono">CoS-2026-0012</td><td>3 Mar 2026</td><td>2 Mar 2029</td><td><strong style="color:var(--green)">968 days</strong></td><td><span class="pill pill-green">Compliant</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+        <tr><td class="td-primary">James Nowak</td><td>CNC Operator</td><td class="td-mono">CoS-2023-0047</td><td>18 Aug 2023</td><td>17 Aug 2026</td><td><strong style="color:var(--red)">40 days</strong></td><td><span class="pill pill-red">Urgent — extend now</span></td><td><button class="btn btn-red btn-sm">Request CoS</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="section-sep mb16"><div class="section-sep-label">Pipeline candidates requiring sponsorship</div><div class="section-sep-line"></div></div>
+  <div class="tbl-wrap mb16">
+    <table class="tbl">
+      <thead><tr><th>Candidate</th><th>Role</th><th>Nationality</th><th>Salary exp.</th><th>SOC code</th><th>Meets £41,700 threshold?</th><th>Est. CoS + ISC (3yr)</th><th>Stage</th></tr></thead>
+      <tbody>
+        <tr><td class="td-primary">James Nowak</td><td>CNC Operator</td><td>Polish</td><td>£26,000</td><td>5223</td><td><span class="pill pill-amber">Check ISL listing</span></td><td>£525 + £1,440</td><td><span class="pill pill-red">Interview</span></td></tr>
+        <tr><td class="td-primary">Lena Kohl</td><td>CNC Programmer</td><td>German</td><td>£37,000</td><td>3112</td><td><span class="pill pill-amber">Check going rate</span></td><td>£525 + £1,440</td><td><span class="pill pill-blue">Shortlist</span></td></tr>
+        <tr><td class="td-primary">Maria Costa</td><td>Industrial Cleaner</td><td>Brazilian</td><td>£24,000</td><td>9233</td><td><span class="pill pill-red">Below threshold</span></td><td>N/A</td><td><span class="pill pill-blue">Longlist</span></td></tr>
+        <tr><td class="td-primary">Abi Mensah</td><td>CNC Operator</td><td>Ghanaian</td><td>£27,000</td><td>5223</td><td><span class="pill pill-amber">Check ISL listing</span></td><td>£525 + £1,440</td><td><span class="pill pill-ghost">Offer stage</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="advisory advisory-amber">
+    <strong>Important — lower-salary manufacturing roles (2026):</strong> CNC Operators and Machinists below £41,700 may still be sponsorable if their SOC code (5223 — machine operatives) appears on the Immigration Salary List (ISL), which replaced the Shortage Occupation List in April 2024. Industrial Cleaners (SOC 9233) at £24,000 fall below the sponsorable threshold and cannot be sponsored. The ISL is being phased out by 31 December 2026. Syntech recommends all CoS assignments below £41,700 are reviewed with an immigration solicitor before proceeding.
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<!-- ═══ MODAL ═════════════════════════════════════════════════════════ -->
+<div class="modal-ov" id="modal" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-top">
+      <div class="m-av" id="m-av"></div>
+      <div>
+        <div class="m-name" id="m-name"></div>
+        <div class="m-sub" id="m-sub"></div>
+      </div>
+      <div class="m-pills" id="m-pills"></div>
+      <button class="m-close" onclick="document.getElementById('modal').classList.remove('open')">×</button>
+    </div>
+    <div class="m-body">
+      <div class="m-section">Candidate details</div>
+      <div id="m-det"></div>
+      <div class="m-section">Activity timeline</div>
+      <div id="m-tl"></div>
+    </div>
+    <div class="m-foot">
+      <button class="btn btn-primary">Approve for next stage</button>
+      <button class="btn btn-ghost">Schedule interview</button>
+      <button class="btn btn-ghost">Add note</button>
+      <button class="btn btn-ghost" style="margin-left:auto;color:var(--red);border-color:var(--red-border)" onclick="document.getElementById('modal').classList.remove('open')">Decline</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){var h=new Date().getHours();document.getElementById('gt').textContent=h<12?'good morning.':h<17?'good afternoon.':'good evening.';})();
+var VIEWS=['dashboard','candidates','submit','pipeline','compare','analytics','sponsorship'];
+function goTo(id,el){VIEWS.forEach(function(v){document.getElementById('v-'+v).classList.remove('active');});document.getElementById('v-'+id).classList.add('active');document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});if(el)el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+var CDATA={dave:{name:'Dave Thornton',role:'CNC Programmer · Shortlist',initials:'DT',avBg:'#edf7f2',avColor:'#1e6e46',pills:'<span class="pill pill-blue">Shortlisted</span><span class="pill pill-green">British citizen</span>',det:[['Salary expectation','£38,000 per annum'],['Current employer','Precision Parts Ltd, Coventry'],['Current title','CNC Programmer / Setter'],['Location','Birmingham — own transport'],['Notice period','4 weeks'],['Nationality','British'],['Experience','8 years CNC programming'],['Machine controls','Fanuc 0i/31i, Heidenhain TNC 640'],['Programming','3-axis & 4-axis milling, mill-turn'],['CAM software','Mastercam, EdgeCAM'],['Materials','Aluminium, mild & stainless steel, Inconel'],['Qualifications','City & Guilds L3, time-served apprenticeship'],['Shift flexibility','Days; happy to rotate'],['Sponsorship','No — British citizen']],tl:[['Today, 09:22','Shortlist submitted by R. Patel alongside Pavel Beneš. Both recommended.'],['7 Jul','Full briefing call. Very positive — actively looking, 4 weeks notice confirmed.'],['3 Jul','CV received following LinkedIn outreach from Precision Parts Ltd.'],['1 Jul','Identified via referral from existing industry contact.']]},karen:{name:'Karen Mills',role:'CNC Operator · 1st Interview Thu 10 Jul',initials:'KM',avBg:'#edf1fb',avColor:'#1a3f7a',pills:'<span class="pill pill-red">Interview 10 Jul</span><span class="pill pill-green">British citizen</span>',det:[['Salary expectation','£28,000 per annum'],['Current employer','Midlands Machining Co., Walsall'],['Current title','CNC Setter Operator'],['Location','Walsall — ~20 min commute'],['Notice period','2 weeks'],['Nationality','British'],['Experience','5 years CNC operation & setting'],['Machine controls','Mazak Smooth, Haas control'],['Machines','Mazak Variaxis 500, Haas VF-2'],['Materials','Mild steel, aluminium, brass'],['Qualifications','NVQ Level 2 Performing Engineering Operations'],['Shift flexibility','Days preferred; will consider rotating'],['Sponsorship','No — British citizen']],tl:[['Thu 10 Jul · 10:00am','1st stage interview on-site. Panel: Production Manager, HR. Confirmed.'],['4 Jul','Interview offer accepted. AEI to confirm panel.'],['30 Jun','CV submitted by S. Jones following telephone screen.'],['27 Jun','Approached via engineering job board. Responded within 24 hours.']]},pavel:{name:'Pavel Beneš',role:'CNC Programmer · Shortlist',initials:'PB',avBg:'#fef8ec',avColor:'#a85e00',pills:'<span class="pill pill-blue">Shortlisted</span><span class="pill pill-green">EU settled status</span>',det:[['Salary expectation','£36,000 per annum'],['Current employer','Aerotech Precision, Derby'],['Current title','Senior CNC Programmer'],['Location','Derby — open to relocation'],['Notice period','1 month'],['Nationality','Czech'],['Right to work','EU Settled Status — no sponsorship required'],['Experience','11 years CNC programming'],['Machine controls','Siemens 840D sl, Mazatrol SmoothX'],['Programming','3, 4 & 5-axis milling; turning centres'],['CAM software','Hypermill, NX CAM'],['Materials','Titanium, stainless, Inconel, aluminium'],['Sectors','Aerospace, defence, oil & gas'],['Qualifications','Czech trade cert, HNC Mechanical Engineering (UK)']],tl:[['Today, 09:22','Shortlist submitted alongside Dave Thornton. Both strongly recommended.'],['6 Jul','Technical phone screen. Excellent 5-axis knowledge. Strong aerospace background.'],['2 Jul','CV received — directly approached from Aerotech Precision via LinkedIn.'],['30 Jun','Identified as strong passive candidate exploring the market.']]}};
+function openModal(id){var c=CDATA[id];if(!c)return;var av=document.getElementById('m-av');av.textContent=c.initials;av.style.background=c.avBg;av.style.color=c.avColor;document.getElementById('m-name').textContent=c.name;document.getElementById('m-sub').textContent=c.role;document.getElementById('m-pills').innerHTML=c.pills;document.getElementById('m-det').innerHTML=c.det.map(function(r){return'<div class="m-row"><span class="m-k">'+r[0]+'</span><span class="m-v">'+r[1]+'</span></div>';}).join('');document.getElementById('m-tl').innerHTML=c.tl.map(function(r){return'<div class="tl-row"><div class="tl-dot-w"><div class="tl-d"></div><div class="tl-l"></div></div><div><div class="tl-t">'+r[0]+'</div><div class="tl-x">'+r[1]+'</div></div></div>';}).join('');document.getElementById('modal').classList.add('open');}
+function closeModal(e){if(e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('open');}
+</script>
+</body>
+</html>
